@@ -1,3 +1,4 @@
+// quiz.ts, contains the questions and options for the quiz, as well as the definitions for the axes and humours
 export type AxisId = 'energy' | 'information' | 'decision' | 'lifestyle' | 'behavior';
 
 export type Axis = {

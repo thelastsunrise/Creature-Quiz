@@ -1,3 +1,4 @@
+// score.ts, calculates the temperament and axes of the quiz based on the user's picks
 import { QUESTIONS } from './quiz';
 
 export function scoreAnswers(picks: number[]) {
