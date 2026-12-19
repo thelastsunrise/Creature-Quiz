@@ -58,8 +58,8 @@ OPENER: You're trying to get a fortune read from an alchemist/scryer in your tow
     prompt: "Strange, after you're in, there's no one waiting for you. You wait for a moment, before a steam surrounds you, coming from a basin in the center of the room. Where are you standing as this happens?",
     axis: "energy",
     options: [
-        { text: "Right at the edge of the basin, leaning over it. I want to see what's going on in there.", t: 0, a: 2 },
-        { text: "Between the basin and the door. I'm curious, but not curious enough to be in the crossfire if something goes wrong.", t: 1, a: 3 },
+        { text: "Right at the edge of the basin, leaning over it. I want to see what's going on in there.", t: 0, a: 3 },
+        { text: "Between the basin and the door. I'm curious, but not curious enough to be in the crossfire if something goes wrong.", t: 1, a: 2 },
         { text: "Back against the wall, as far away from the steam as possible.", t: 2, a: 0 },
         { text: "I'm more focused on the basin than where I'm standing. Somewhere in the room, probably.", t: 3, a: 1 }
     ]
@@ -69,10 +69,10 @@ OPENER: You're trying to get a fortune read from an alchemist/scryer in your tow
     prompt: "You get ahold of yourself and approach the basin. The water stills, what do you notice first?",
     axis: "information",
     options: [
-        { text: "A shape... it could be a face? Or maybe a fish? I don't really think it's anything yet, but it's neat to watch.'!.", t: 0, a: 1 },
-        { text: "Nothing that has to do with my fortune, that's for sure!", t: 1, a: 2 },
+        { text: "A shape... it could be a face? Or maybe a fish? I don't really think it's anything yet, but it's neat to watch.'!.", t: 0, a: 3 },
+        { text: "Nothing that has to do with my fortune, that's for sure!", t: 1, a: 1 },
         { text: "A detail on the basin itself. A crack on the wooden rim, and someone put a coin at the bottom like this is a wishing fountain?", t: 2, a: 0 },
-        { text: "That it's water in a basin. In a room. And I'm standing over it, eyes keen for something fortune-related.", t: 3, a: 3 }
+        { text: "That it's water in a basin. In a room. And I'm standing over it, eyes keen for something fortune-related.", t: 3, a: 2 }
     ]
 },
 {
@@ -81,8 +81,8 @@ OPENER: You're trying to get a fortune read from an alchemist/scryer in your tow
     axis: "information",
     options: [
         { text: "Say what it looks like out loud. And then what it turns into, also out loud. And again. In case this is a Rorschach test.", t: 0, a: 3 },
-        { text: "I think it looks like a weird amorphus blob, and I wonder what this might have to do with anything.", t: 1, a: 0 },
-        { text: "I just sit and watch it. What is it made of? Why is it morphing? How will this tell my fortune?", t: 2, a: 1 },
+        { text: "I think it looks like a weird amorphus blob, and I wonder what this might have to do with anything.", t: 1, a: 1 },
+        { text: "I just sit and watch it. What is it made of? Why is it morphing? How will this tell my fortune?", t: 2, a: 0 },
         { text: "I sit down and wait by the basin as it does its thing. I'm sure it'll show itself when it's ready.", t: 3, a: 2 }
     ]
 },
@@ -91,9 +91,9 @@ OPENER: You're trying to get a fortune read from an alchemist/scryer in your tow
     prompt: "The shape morphs upwards into the steam around you, a human figure, a face you can't quite see. The figure is holding something out to you, hands shaking. What do you do?",
     axis: "decision",
     options: [
-        { text: "Ask the figure what's wrong, maybe it can hear me?", t: 0, a: 1 },
+        { text: "Ask the figure what's wrong, maybe it can hear me?", t: 0, a: 0 },
         { text: "I take the something from its hands, since it's being offered.", t: 1, a: 3 },
-        { text: "I look at its hands, and try to think what the something could be, why they're strained.", t: 2, a: 0 },
+        { text: "I look at its hands, and try to think what the something could be, why they're strained.", t: 2, a: 1 },
         { text: "I wait, I want to see what else it does.", t: 3, a: 2 }
     ]
 },
@@ -124,10 +124,10 @@ OPENER: You're trying to get a fortune read from an alchemist/scryer in your tow
     prompt: "Apparently, that was it. The water clears, the steam dissipates and the candles flicker out. What do you think happened?",
     axis: "lifestyle",
     options: [
-        { text: "It went pretty great! I got what I needed, and now I'm done.", t: 0, a: 3 },
-        { text: "It's finished. It did what a scrying ritual was supposed to do.", t: 1, a: 2 },
-        { text: "I think it went wrong... Something wasn't working the way it was meant to, I know it.", t: 2, a: 1 },
-        { text: "It ended. Whether that was it or it ended abruptly, that told me what I needed to know.", t: 3, a: 0 }
+        { text: "It went pretty great! I got what I needed, and now I'm done.", t: 0, a: 0 },
+        { text: "It's finished. It did what a scrying ritual was supposed to do.", t: 1, a: 3 },
+        { text: "I think it went wrong... Something wasn't working the way it was meant to, I know it.", t: 2, a: 2 },
+        { text: "It ended. Whether that was it or it ended abruptly, that told me what I needed to know.", t: 3, a: 1 }
     ]
 },
 {
@@ -135,8 +135,8 @@ OPENER: You're trying to get a fortune read from an alchemist/scryer in your tow
     prompt: "Nothing to do but leave, what do you think as you head out?",
     axis: "behavior",
     options: [
-        { text: "Definitely the highlight of my month.", t: 0, a: 1 },
-        { text: "I feel a little scammed, I wish there was a person. But I got a fortune.", t: 1, a: 0 },
+        { text: "Definitely the highlight of my month.", t: 0, a: 0 },
+        { text: "I feel a little scammed, I wish there was a person. But I got a fortune.", t: 1, a: 1 },
         { text: "I'll be mulling over that fortune for a while... I wonder what it could mean.", t: 2, a: 3 },
         { text: "It was fine. I got a fortune and a weird story out of it!", t: 3, a: 2 }
     ]
