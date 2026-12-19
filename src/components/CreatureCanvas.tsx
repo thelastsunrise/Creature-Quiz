@@ -1,25 +1,43 @@
 // CreatureCanvas.tsx, where the actual creature png is layered and rendered
 import { useEffect, useRef } from 'react';
+import { DEBUG } from './CreatureApp';
 import { CANVAS, ANCHORS } from '../lib/body';
 import bodyUrl from '../assets/body1.png';
-import { DEBUG } from './CreatureApp';
+import { PARTS } from '../lib/parts';
 
 export default function CreatureCanvas() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
+    function loadImage(src: string): Promise<HTMLImageElement> {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.src = src;
+        });
+    }
+
     useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
+        async function draw() {
+            const canvas = canvasRef.current;
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
 
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const bodyImage = new Image();
-        bodyImage.src = typeof bodyUrl === 'string' ? bodyUrl : bodyUrl.src;
-
-        bodyImage.onload = () => {
             ctx.clearRect(0, 0, CANVAS.width, CANVAS.height);
-            ctx.drawImage(bodyImage, 0, 0, CANVAS.width, CANVAS.height);
+            
+            const body = await loadImage(bodyUrl.src);
+            ctx.drawImage(body, 0, 0);
+
+            for (const part of PARTS) {
+                const img = await loadImage(part.src.src);
+                const anchor = ANCHORS[part.anchor];
+
+                ctx.drawImage( // anchor for each part is the center of the image
+                    img,
+                    anchor.x - img.naturalWidth / 2,
+                    anchor.y - img.naturalHeight / 2
+                )
+            }
 
             if (DEBUG === true) {
                 ctx.fillStyle = 'red';
@@ -31,7 +49,9 @@ export default function CreatureCanvas() {
                     ctx.fillText(name, anchor.x + 10, anchor.y);
                 }
             }
-        };
+        }
+
+        draw();
     }, []);
 
     return (
