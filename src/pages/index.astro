@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CreatureApp from '../components/CreatureApp.tsx';
 ---
 
 <Layout title="Creature Quiz!">
-	<h1>Creature Quiz!</h1>
+	<CreatureApp client:only="react"/>
 </Layout>
