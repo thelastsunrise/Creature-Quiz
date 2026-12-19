@@ -1,4 +1,4 @@
-// parts.ts, defines the parts of the creature that can be customized, as well as their anchor points
+// parts.ts, defines the parts of the creature, their urls, and their names
 import head1Url from '../assets/head1.png';
 import head2Url from '../assets/head2.png';
 import head3Url from '../assets/head3.png';
