@@ -58,7 +58,7 @@ export const QUESTIONS: Question[] = [
         prompt: "You get ahold of yourself and approach the basin. The water stills, what do you notice first?",
         axis: "information",
         options: [
-            { text: "A shape... it could be a face? Or maybe a fish? I don't really think it's anything yet, but it's neat to watch.'!.", t: 0, a: 3 },
+            { text: "A shape... it could be a face? Or maybe a fish? I don't really think it's anything yet, but it's neat to watch.", t: 0, a: 3 },
             { text: "Nothing that has to do with my fortune, that's for sure!", t: 1, a: 1 },
             { text: "A detail on the basin itself. A crack on the wooden rim, and someone put a coin at the bottom like this is a wishing fountain?", t: 2, a: 0 },
             { text: "That it's water in a basin. In a room. And I'm standing over it, eyes keen for something fortune-related.", t: 3, a: 2 }
