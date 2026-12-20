@@ -11,6 +11,10 @@ import tail1Url from '../assets/tail1.png';
 import tail2Url from '../assets/tail2.png';
 import tail3Url from '../assets/tail3.png';
 import tail4Url from '../assets/tail4.png';
+import eyes1Url from '../assets/eyes1.png';
+import eyes2Url from '../assets/eyes2.png';
+import eyes3Url from '../assets/eyes3.png';
+import eyes4Url from '../assets/eyes4.png';
 
 export const PARTS_BEHIND = [
     { src: tail1Url, name: 'tail1', anchor: 'tail' },
@@ -27,5 +31,9 @@ export const PARTS_FRONT = [
     { src: legs1Url, name: 'legs1', anchor: 'legs' },
     { src: legs2Url, name: 'legs2', anchor: 'legs' },
     { src: arms1Url, name: 'arms1', anchor: 'arms' },
-    { src: arms2Url, name: 'arms2', anchor: 'arms' }
+    { src: arms2Url, name: 'arms2', anchor: 'arms' },
+    { src: eyes1Url, name: 'eyes1', anchor: 'eyes' },
+    { src: eyes2Url, name: 'eyes2', anchor: 'eyes' },
+    { src: eyes3Url, name: 'eyes3', anchor: 'eyes' },
+    { src: eyes4Url, name: 'eyes4', anchor: 'eyes' }
 ] as const;
