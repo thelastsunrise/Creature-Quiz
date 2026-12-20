@@ -12,11 +12,14 @@ import tail2Url from '../assets/tail2.png';
 import tail3Url from '../assets/tail3.png';
 import tail4Url from '../assets/tail4.png';
 
-export const PARTS = [
+export const PARTS_BEHIND = [
     { src: tail1Url, name: 'tail1', anchor: 'tail' },
     { src: tail2Url, name: 'tail2', anchor: 'tail' },
     { src: tail3Url, name: 'tail3', anchor: 'tail' },
     { src: tail4Url, name: 'tail4', anchor: 'tail' },
+] as const;
+
+export const PARTS_FRONT = [
     { src: head1Url, name: 'head1', anchor: 'head' },
     { src: head2Url, name: 'head2', anchor: 'head' },
     { src: head3Url, name: 'head3', anchor: 'head' },

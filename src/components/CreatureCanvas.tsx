@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { DEBUG } from './CreatureApp';
 import { CANVAS, ANCHORS } from '../lib/body';
 import bodyUrl from '../assets/body1.png';
-import { PARTS } from '../lib/parts';
+import { PARTS_FRONT, PARTS_BEHIND } from '../lib/parts';
 
 export default function CreatureCanvas() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -25,10 +25,20 @@ export default function CreatureCanvas() {
 
             ctx.clearRect(0, 0, CANVAS.width, CANVAS.height);
             
+            for (const part of PARTS_BEHIND) {
+                const img = await loadImage(part.src.src);
+                const anchor = ANCHORS[part.anchor];
+                ctx.drawImage( // anchor for each part is the center of the image
+                    img,
+                    anchor.x - img.naturalWidth / 2,
+                    anchor.y - img.naturalHeight / 2
+                )
+            }
+
             const body = await loadImage(bodyUrl.src);
             ctx.drawImage(body, 0, 0);
 
-            for (const part of PARTS) {
+            for (const part of PARTS_FRONT) {
                 const img = await loadImage(part.src.src);
                 const anchor = ANCHORS[part.anchor];
 
