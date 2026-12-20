@@ -8,4 +8,4 @@ export const ANCHORS = {
     arms: { x: 268, y: 297 },
     legs: { x: 166, y: 434 },
     tail: { x: 100, y: 404 }
-}
+};
