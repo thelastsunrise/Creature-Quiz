@@ -7,8 +7,16 @@ import arms1Url from '../assets/arms1.png';
 import arms2Url from '../assets/arms2.png';
 import legs1Url from '../assets/legs1.png';
 import legs2Url from '../assets/legs2.png';
+import tail1Url from '../assets/tail1.png';
+import tail2Url from '../assets/tail2.png';
+import tail3Url from '../assets/tail3.png';
+import tail4Url from '../assets/tail4.png';
 
 export const PARTS = [
+    { src: tail1Url, name: 'tail1', anchor: 'tail' },
+    { src: tail2Url, name: 'tail2', anchor: 'tail' },
+    { src: tail3Url, name: 'tail3', anchor: 'tail' },
+    { src: tail4Url, name: 'tail4', anchor: 'tail' },
     { src: head1Url, name: 'head1', anchor: 'head' },
     { src: head2Url, name: 'head2', anchor: 'head' },
     { src: head3Url, name: 'head3', anchor: 'head' },
