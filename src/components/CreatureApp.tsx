@@ -68,6 +68,7 @@ export default function CreatureApp() {
 
         return (
             <main className="container py-5">
+                <h1>Creature Quiz!</h1>
                 <p className="text-muted">{picks.length + 1} / {QUESTIONS.length}</p>
                 <h2 className="mb-4">{q.prompt}</h2>
                 {slots.map((originalIndex) => (
