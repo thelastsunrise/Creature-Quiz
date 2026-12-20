@@ -1,6 +1,7 @@
 export type Palette = {
     pelt: string;
     secondary: string;
+    tertiary: string;
     eye: string;
 };
 
@@ -30,5 +31,6 @@ export function generatePalette(temperament: number): Palette {
         pelt: hsl(h, s, l),
         secondary: hsl(h + 25, s - 20, l + 22), // lighter, lower sat & hue shifted
         eye: hsl(h + 180, 80, 45), // opposite hue
+        tertiary: hsl(h - 40, s - 30, l - 20) // adjacent hue, lower sat and darker
     }
 }

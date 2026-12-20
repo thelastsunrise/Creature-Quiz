@@ -115,11 +115,15 @@ export default function CreatureCanvas() {
             const tailImg = await loadImage(creature.tail.src.src);
             const tailAnchor = ANCHORS[creature.tail.anchor];
             ctx.drawImage(
-                tintByColor(tailImg, "#4D4D4D", palette.pelt),
+                tintMulti(tailImg, [
+                    { from: '#4D4D4D', to: palette.pelt },
+                    { from: '#7F7F7F', to: palette.secondary },
+                    { from: '#C3C3C3', to: palette.tertiary },
+                    { from: "#2C2C2C", to: palette.eye},
+                ]),
                 tailAnchor.x - tailImg.naturalWidth / 2,
-                tailAnchor.y - tailImg.naturalHeight / 2
+                tailAnchor.y - tailImg.naturalHeight / 2,
             );
-
             // 2. body
             const body = await loadImage(bodyUrl.src);
             ctx.drawImage(
@@ -135,9 +139,13 @@ export default function CreatureCanvas() {
                 const img = await loadImage(part.src.src);
                 const anchor = ANCHORS[part.anchor];
                 ctx.drawImage(
-                    tintByColor(img, "#4D4D4D", palette.pelt),
+                    tintMulti(img, [
+                        { from: '#4D4D4D', to: palette.pelt },
+                        { from: '#7F7F7F', to: palette.secondary },
+                        { from: '#C3C3C3', to: palette.tertiary },
+                    ]),
                     anchor.x - img.naturalWidth / 2,
-                    anchor.y - img.naturalHeight / 2
+                    anchor.y - img.naturalHeight / 2,
                 );
             };
 
@@ -148,6 +156,7 @@ export default function CreatureCanvas() {
                 tintMulti(headImg, [
                     { from: '#4D4D4D', to: palette.pelt },
                     { from: '#7F7F7F', to: palette.secondary },
+                    { from: '#C3C3C3', to: palette.tertiary },
                 ]),
                 headAnchor.x - headImg.naturalWidth / 2,
                 headAnchor.y - headImg.naturalHeight / 2,
