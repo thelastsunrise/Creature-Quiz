@@ -30,6 +30,21 @@ export default function CreatureApp() {
         setStage("intro")
     }
 
+    function regenerate() {
+        if (!scores) return;
+        setCreature(generateCreature(scores));
+    }
+
+    function download() {
+        const canvas = document.querySelector('canvas');
+        if (!canvas) return;
+
+        const link = document.createElement('a');
+        link.download = 'creaturequiz.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
     if (stage === "intro") {
         return (
             <main className="container py-5">
@@ -61,16 +76,6 @@ export default function CreatureApp() {
         );
     }
 
-    function download() {
-        const canvas = document.querySelector('canvas');
-        if (!canvas) return;
-
-        const link = document.createElement('a');
-        link.download = 'creaturequiz.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-    }
-
     const scores = scoreAnswers(picks);
 
     return (
@@ -80,10 +85,11 @@ export default function CreatureApp() {
             {creature && <CreatureCanvas creature={creature} />}
             <div className="mt-3">
                 <button className="btn btn-dark me-2" onClick={download}>Download</button>
-                <button className="btn btn-outline-dark me-2" onClick={reset}>Retake Quiz</button>
+                <button className="btn btn-outline-primary me-2" onClick={regenerate}>Regenerate Creature</button>
+                <button className="btn btn-outline-danger me-2" onClick={reset}>Retake Quiz</button>
             </div>
 
-            <hr className="my-3"/>
+            <hr className="py-5"/>
 
             <h2>More About Your Results</h2>
             <p>Temperamentally, you're <b>{HUMOUR_NAMES[scores.temperament]}</b>.</p>
