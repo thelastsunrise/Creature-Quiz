@@ -3,9 +3,7 @@ import { useEffect, useRef } from 'react';
 import { DEBUG } from './CreatureApp';
 import { CANVAS, ANCHORS } from '../lib/body';
 import bodyUrl from '../assets/body1.png';
-import { PARTS_FRONT, PARTS_BEHIND, HEADS, EYES } from '../lib/parts';
-import { generatePalette } from '../lib/palette';
-import { generateCreature } from '../lib/generator';
+import { generateCreature, type Creature } from '../lib/generator';
 
 // read any CSS color string (hex, hsl, named) as r,g,b numbers
 function toRgb(color: string): [number, number, number] {
@@ -84,7 +82,7 @@ function tintMulti(
     return c;
 }
 
-export default function CreatureCanvas() {
+export default function CreatureCanvas({ creature }: { creature: Creature }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     function loadImage(src: string): Promise<HTMLImageElement> {
@@ -104,11 +102,6 @@ export default function CreatureCanvas() {
 
             ctx.clearRect(0, 0, CANVAS.width, CANVAS.height);
 
-            const scores = { // FAKE SCORES CGANGE LATER
-                temperament: 0,
-                axes: { energy: 3, information: 1, decision: 2, lifestyle: 0, behavior: 3 }
-            };
-            const creature = generateCreature(scores);
             const palette = creature.palette;
             
             // 1. tail - behind
@@ -183,7 +176,7 @@ export default function CreatureCanvas() {
         }
 
         draw();
-    }, []);
+    }, [creature]);
 
     return (
         <canvas

@@ -40,3 +40,5 @@ export function generateCreature(scores: Scores) {
 
     return { head, eyes, tail, legs, arms, palette };
 };
+
+export type Creature = ReturnType<typeof generateCreature>;

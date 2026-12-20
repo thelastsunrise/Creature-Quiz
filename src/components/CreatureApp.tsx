@@ -1,14 +1,74 @@
 // CreatureApp.tsx, the main component for the Creature Quiz app
+import { useState } from 'react';
+import { QUESTIONS } from '../lib/quiz';
+import { scoreAnswers } from '../lib/score';
+import { generateCreature, type Creature } from '../lib/generator';
 import CreatureCanvas from './CreatureCanvas';
 
 export const DEBUG = false; // set to true to enable debug mode, false to disable
 
 export default function CreatureApp() {
-  return (
-    <main className="container">
-      <h1>Creature Quiz!</h1>
-      <p>We're so freaking scaffolded</p>
-      <CreatureCanvas />
-    </main>
-  );
+    const [stage, setStage] = useState<"intro" | "quiz" | "result">("intro");
+    const [picks, setPicks] = useState<number[]>([]);
+    const [creature, setCreature] = useState<Creature | null>(null);
+
+    function answer(optionIndex: number) {
+        const next = [...picks, optionIndex];
+        setPicks(next);
+
+        if (next.length === QUESTIONS.length) {
+            const scores = scoreAnswers(next);
+            setCreature(generateCreature(scores));
+            setStage("result");
+        }
+    }
+
+    function reset() {
+        setPicks([]);
+        setCreature(null);
+        setStage("intro")
+    }
+
+    if (stage === "intro") {
+        return (
+            <main className="container py-5">
+                <h1>Creature Quiz!</h1>
+                <p>Do you seek a fortune teller?</p>
+                <button className="btn btn-dark" onClick={() => setStage("quiz")}>
+                    Approach the Atelier
+                </button>
+            </main>
+        );
+    }
+
+    if (stage === "quiz") {
+        const q = QUESTIONS[picks.length];
+        return (
+            <main className="container py-5">
+                <p className="text-muted">{picks.length + 1} / {QUESTIONS.length}</p>
+                <h2 className="mb-4">{q.prompt}</h2>
+                {q.options.map((opt, i) => (
+                    <button
+                        key={i}
+                        className="btn btn-outline-dark d-block w-100 text-start mb-2"
+                        onClick={() => answer(i)}
+                    >
+                        {opt.text}
+                    </button>
+                ))}
+            </main>
+        );
+    }
+
+    return (
+        <main className="container py-5 text-center">
+            <h1>Creature Quiz!</h1>
+            <p>You're handed a...!</p>
+            {creature && <CreatureCanvas creature={creature} />}
+            <div className="mt-3">
+                <button className="btn btn-dark me-2" onClick={reset}>Download</button>
+                <button className="btn btn-outline-dark me-2" onClick={reset}>Retake Quiz</button>
+            </div>
+        </main>
+    );
 }
