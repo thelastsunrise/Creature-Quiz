@@ -1,9 +1,10 @@
 // CreatureApp.tsx, the main component for the Creature Quiz app
 import { useState } from 'react';
-import { QUESTIONS } from '../lib/quiz';
+import { QUESTIONS, type AxisId } from '../lib/quiz';
 import { scoreAnswers } from '../lib/score';
 import { generateCreature, type Creature } from '../lib/generator';
 import CreatureCanvas from './CreatureCanvas';
+import { axisWord, HUMOUR_BLURBS, HUMOUR_NAMES } from '../lib/describe';
 
 export const DEBUG = false; // set to true to enable debug mode, false to disable
 
@@ -70,6 +71,8 @@ export default function CreatureApp() {
         link.click();
     }
 
+    const scores = scoreAnswers(picks);
+
     return (
         <main className="container py-5 text-center">
             <h1>Creature Quiz!</h1>
@@ -79,6 +82,20 @@ export default function CreatureApp() {
                 <button className="btn btn-dark me-2" onClick={download}>Download</button>
                 <button className="btn btn-outline-dark me-2" onClick={reset}>Retake Quiz</button>
             </div>
+
+            <hr className="my-3"/>
+
+            <h2>More About Your Results</h2>
+            <p>Temperamentally, you're <b>{HUMOUR_NAMES[scores.temperament]}</b>.</p>
+            <p>{HUMOUR_BLURBS[scores.temperament]}</p>
+
+            <ul className="list-group">
+                {(Object.entries(scores.axes) as [AxisId, number][]).map(([axis, value]) => (
+                    <li className="list-group-item" key={axis}>
+                        <b>{axis}</b>: {axisWord(axis, value)} ({value}/3)
+                    </li>
+                ))}
+            </ul>
         </main>
     );
 }
