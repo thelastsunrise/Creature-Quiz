@@ -5,6 +5,7 @@ import { scoreAnswers } from '../lib/score';
 import { generateCreature, type Creature } from '../lib/generator';
 import CreatureCanvas from './CreatureCanvas';
 import { axisWord, HUMOUR_BLURBS, HUMOUR_NAMES } from '../lib/describe';
+import { shuffle } from '../lib/shuffle';
 
 export const DEBUG = false; // set to true to enable debug mode, false to disable
 
@@ -12,6 +13,9 @@ export default function CreatureApp() {
     const [stage, setStage] = useState<"intro" | "quiz" | "result">("intro");
     const [picks, setPicks] = useState<number[]>([]);
     const [creature, setCreature] = useState<Creature | null>(null);
+    const [optionOrder, setOptionOrder] = useState(() =>
+        QUESTIONS.map(() => shuffle([0, 1, 2, 3]))
+    );
 
     function answer(optionIndex: number) {
         const next = [...picks, optionIndex];
@@ -25,6 +29,7 @@ export default function CreatureApp() {
     }
 
     function reset() {
+        setOptionOrder(QUESTIONS.map(() => shuffle([0, 1, 2, 3])))
         setPicks([]);
         setCreature(null);
         setStage("intro")
@@ -59,17 +64,19 @@ export default function CreatureApp() {
 
     if (stage === "quiz") {
         const q = QUESTIONS[picks.length];
+        const slots = optionOrder[picks.length];
+
         return (
             <main className="container py-5">
                 <p className="text-muted">{picks.length + 1} / {QUESTIONS.length}</p>
                 <h2 className="mb-4">{q.prompt}</h2>
-                {q.options.map((opt, i) => (
+                {slots.map((originalIndex) => (
                     <button
-                        key={i}
+                        key={originalIndex}
                         className="btn btn-outline-dark d-block w-100 text-start mb-2"
-                        onClick={() => answer(i)}
+                        onClick={() => answer(originalIndex)}
                     >
-                        {opt.text}
+                        {q.options[originalIndex].text}
                     </button>
                 ))}
             </main>
