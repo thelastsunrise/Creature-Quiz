@@ -5,6 +5,7 @@ import { CANVAS, ANCHORS } from '../lib/body';
 import bodyUrl from '../assets/body1.png';
 import { PARTS_FRONT, PARTS_BEHIND, HEADS, EYES } from '../lib/parts';
 import { generatePalette } from '../lib/palette';
+import { generateCreature } from '../lib/generator';
 
 // read any CSS color string (hex, hsl, named) as r,g,b numbers
 function toRgb(color: string): [number, number, number] {
@@ -70,57 +71,55 @@ export default function CreatureCanvas() {
 
             ctx.clearRect(0, 0, CANVAS.width, CANVAS.height);
 
-            const palette = generatePalette(0); // sanguine for now
+            const scores = { // FAKE SCORES CGANGE LATER
+                temperament: 0,
+                axes: { energy: 3, information: 1, decision: 2, lifestyle: 0, behavior: 3 }
+            };
+            const creature = generateCreature(scores);
+            const palette = creature.palette;
             
-            for (const part of PARTS_BEHIND) {
-                const img = await loadImage(part.src.src);
-                const anchor = ANCHORS[part.anchor];
-                const tintedPart = tintByColor(img, '#4D4D4D', palette.pelt);
-                ctx.drawImage( // anchor for each part is the center of the image
-                    tintedPart,
-                    anchor.x - img.naturalWidth / 2,
-                    anchor.y - img.naturalHeight / 2
-                )
-            }
+            // 1. tail - behind
+            const tailImg = await loadImage(creature.tail.src.src);
+            const tailAnchor = ANCHORS[creature.tail.anchor];
+            ctx.drawImage(
+                tintByColor(tailImg, "#4D4D4D", palette.pelt),
+                tailAnchor.x - tailImg.naturalWidth / 2,
+                tailAnchor.y - tailImg.naturalHeight / 2
+            );
 
+            // 2. body
             const body = await loadImage(bodyUrl.src);
-            const tintedBody = tintByColor(body, '#4D4D4D', palette.pelt); // example tint color
-            ctx.drawImage(tintedBody, 0, 0);
+            ctx.drawImage(tintByColor(body, "#4D4D4D", palette.pelt), 0, 0);
 
-            for (const part of PARTS_FRONT) {
+            // 3. limbs - front
+            for (const part of [creature.legs, creature.arms]) {
                 const img = await loadImage(part.src.src);
                 const anchor = ANCHORS[part.anchor];
-                const tintedPart = tintByColor(img, '#4D4D4D', palette.pelt);
-                ctx.drawImage( // anchor for each part is the center of the image
-                    tintedPart,
+                ctx.drawImage(
+                    tintByColor(img, "#4D4D4D", palette.pelt),
                     anchor.x - img.naturalWidth / 2,
                     anchor.y - img.naturalHeight / 2
-                )
-            }
-
-            for (const head of HEADS) {
-                const headImg = await loadImage(head.src.src);
-                const headAnchor = ANCHORS[head.anchor];
-                const tintedHead = tintByColor(headImg, '#4D4D4D', palette.pelt);
-                ctx.drawImage( // anchor for each part is the center of the image
-                    tintedHead,
-                    headAnchor.x - headImg.naturalWidth / 2,
-                    headAnchor.y - headImg.naturalHeight / 2
                 );
+            };
 
-                for (const eye of EYES) {
-                const eyeImg = await loadImage(eye.src.src);
-                const eyeAnchor = ANCHORS[eye.anchor];
-                const tintedEye = tintByColor(eyeImg, '#2C2C2C', palette.eye);
-                ctx.drawImage( // anchor for each part is the center of the image
-                    eyeImg,
-                    eyeAnchor.x + head.eyeOffset.x - eyeImg.naturalWidth / 2,
-                    eyeAnchor.y + head.eyeOffset.y - eyeImg.naturalHeight / 2
-                );
-            }
-            }
+            // 4. head
+            const headImg = await loadImage(creature.head.src.src);
+            const headAnchor = ANCHORS[creature.head.anchor];
+            ctx.drawImage(
+                tintByColor(headImg, "#4D4D4D", palette.pelt),
+                headAnchor.x - headImg.naturalWidth / 2,
+                headAnchor.y - headImg.naturalHeight / 2
+            );
 
-            if (DEBUG === true) {
+            // 4. eyes
+            const eyeImg = await loadImage(creature.eyes.src.src);
+            ctx.drawImage(
+                tintByColor(eyeImg, "#2C2C2C", palette.eye),
+                headAnchor.x + creature.head.eyeOffset.x - headImg.naturalWidth / 2,
+                headAnchor.y + creature.head.eyeOffset.y - headImg.naturalHeight / 2
+            );
+
+            if (DEBUG) {
                 ctx.fillStyle = 'red';
                 ctx.font = '12px Arial';
                 for (const [name, anchor] of Object.entries(ANCHORS)) {
