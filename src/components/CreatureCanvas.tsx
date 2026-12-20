@@ -51,6 +51,39 @@ function tintByColor(img: HTMLImageElement, from: string, to: string): HTMLCanva
     return c;
 }
 
+// swap multiple colours in one pass
+function tintMulti(
+    img: HTMLImageElement,
+    map: { from: string; to: string }[]
+): HTMLCanvasElement {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    const ctx = c.getContext('2d');
+    if (!ctx) return c;
+
+    ctx.drawImage(img, 0, 0);
+
+    const data = ctx.getImageData(0, 0, c.width, c.height);
+    const px = data.data;
+
+    const pairs = map.map(m => ({ from: toRgb(m.from), to: toRgb(m.to) }));
+
+    for (let i = 0; i < px.length; i += 4) {
+        for (const p of pairs) {
+            if (px[i] === p.from[0] && px[i+1] === p.from[1] && px[i+2] === p.from[2]) {
+                px[i]   = p.to[0];
+                px[i+1] = p.to[1];
+                px[i+2] = p.to[2];
+                break;   // stop after the first match
+            }
+        }
+    }
+
+    ctx.putImageData(data, 0, 0);
+    return c;
+}
+
 export default function CreatureCanvas() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -89,7 +122,13 @@ export default function CreatureCanvas() {
 
             // 2. body
             const body = await loadImage(bodyUrl.src);
-            ctx.drawImage(tintByColor(body, "#4D4D4D", palette.pelt), 0, 0);
+            ctx.drawImage(
+                tintMulti(body, [
+                    { from: '#4D4D4D', to: palette.pelt },
+                    { from: '#7F7F7F', to: palette.secondary },
+                ]),
+                0, 0
+            );
 
             // 3. limbs - front
             for (const part of [creature.legs, creature.arms]) {
@@ -106,9 +145,12 @@ export default function CreatureCanvas() {
             const headImg = await loadImage(creature.head.src.src);
             const headAnchor = ANCHORS[creature.head.anchor];
             ctx.drawImage(
-                tintByColor(headImg, "#4D4D4D", palette.pelt),
+                tintMulti(headImg, [
+                    { from: '#4D4D4D', to: palette.pelt },
+                    { from: '#7F7F7F', to: palette.secondary },
+                ]),
                 headAnchor.x - headImg.naturalWidth / 2,
-                headAnchor.y - headImg.naturalHeight / 2
+                headAnchor.y - headImg.naturalHeight / 2,
             );
 
             // 4. eyes
