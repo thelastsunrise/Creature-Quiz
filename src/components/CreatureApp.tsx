@@ -60,13 +60,23 @@ export default function CreatureApp() {
         );
     }
 
+    function download() {
+        const canvas = document.querySelector('canvas');
+        if (!canvas) return;
+
+        const link = document.createElement('a');
+        link.download = 'creaturequiz.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
     return (
         <main className="container py-5 text-center">
             <h1>Creature Quiz!</h1>
             <p>You're handed a...!</p>
             {creature && <CreatureCanvas creature={creature} />}
             <div className="mt-3">
-                <button className="btn btn-dark me-2" onClick={reset}>Download</button>
+                <button className="btn btn-dark me-2" onClick={download}>Download</button>
                 <button className="btn btn-outline-dark me-2" onClick={reset}>Retake Quiz</button>
             </div>
         </main>
