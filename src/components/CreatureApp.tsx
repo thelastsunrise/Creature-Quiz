@@ -70,7 +70,7 @@ export default function CreatureApp() {
             <main className="container py-5">
                 <h1>Creature Quiz!</h1>
                 <p className="text-muted">{picks.length + 1} / {QUESTIONS.length}</p>
-                <h2 className="mb-4">{q.prompt}</h2>
+                <h3 className="mb-4">{q.prompt}</h3>
                 {slots.map((originalIndex) => (
                     <button
                         key={originalIndex}
@@ -93,7 +93,7 @@ export default function CreatureApp() {
             {creature && <CreatureCanvas creature={creature} />}
             <div className="mt-3">
                 <button className="btn btn-dark me-2" onClick={download}>Download</button>
-                <button className="btn btn-outline-primary me-2" onClick={regenerate}>Regenerate Creature</button>
+                <button className="btn btn-outline-warning me-2" onClick={regenerate}>Regenerate Creature</button>
                 <button className="btn btn-outline-danger me-2" onClick={reset}>Retake Quiz</button>
             </div>
 
@@ -103,7 +103,7 @@ export default function CreatureApp() {
             <p>Temperamentally, you're <b>{HUMOUR_NAMES[scores.temperament]}</b>.</p>
             <p>{HUMOUR_BLURBS[scores.temperament]}</p>
 
-            <ul className="list-group">
+            <ul>
                 {(Object.entries(scores.axes) as [AxisId, number][]).map(([axis, value]) => (
                     <li className="list-group-item" key={axis}>
                         <b>{axis}</b>: {axisWord(axis, value)} ({value}/3)

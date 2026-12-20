@@ -1,3 +1,55 @@
 :root {
   --ink: #2a2118;
+  --parchment: #f2e8d5;
+  --gold: #b08d3f;
+}
+
+body {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(120, 90, 40, 0.18), transparent 70%);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  min-height: 100vh;
+}
+
+h1, h2 {
+    font-family: "Metamorphous", serif;
+    font-weight: 800;
+    font-variant: small-caps;
+}
+
+.btn-dark {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: #4a3a2a;
+  --bs-btn-hover-border-color: #4a3a2a;
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: #2a211873;
+  --bs-btn-bg: #ffffff59;
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-hover-color: var(--parchment);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: #a81919;
+  --bs-btn-border-color: #a81919ab;
+  --bs-btn-bg: rgba(248, 215, 215, 0.35);
+  --bs-btn-hover-bg: #5b1313b8;
+  --bs-btn-hover-border-color: #a81919;
+  --bs-btn-hover-color: #ede5e5;
+}
+
+.btn-outline-warning {
+  --bs-btn-color: #a87619;
+  --bs-btn-border-color: #a88419ab;
+  --bs-btn-bg: rgba(255, 255, 255, 0.35);
+  --bs-btn-hover-bg: #5b4513b8;
+  --bs-btn-hover-border-color: #dab25d;
+  --bs-btn-hover-color: #edeae5;
 }
